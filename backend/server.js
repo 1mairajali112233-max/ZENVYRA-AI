@@ -66,8 +66,13 @@ process.on("uncaughtException", (err) => {
   console.error("Uncaught exception:", err);
 });
 
-const PORT = process.env.PORT || config.port || 8080;
+// Export the Express app for Vercel serverless functions.
+// Keep the listener only for local development / Railway.
+if (require.main === module) {
+  const PORT = process.env.PORT || config.port || 8080;
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Zenvyra backend running on port ${PORT} (${config.nodeEnv})`);
+  });
+}
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Zenvyra backend running on port ${PORT} (${config.nodeEnv})`);
-});
+module.exports = app;
