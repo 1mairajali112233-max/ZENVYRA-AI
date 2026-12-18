@@ -37,7 +37,7 @@ function validateEnv() {
         missing.map((v) => `   - ${v}`).join("\n") +
         "\n\nAdd these in your .env file locally, or in Railway → Variables in production.\n"
     );
-    process.exit(1);
+    throw new Error("Missing required environment variables: " + missing.join(", "));
   }
 }
 
