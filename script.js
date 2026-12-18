@@ -1,7 +1,7 @@
 const SUPABASE_URL="https://djijtacuygdhqgxlpbif.supabase.co";
 const SUPABASE_KEY="sb_publishable_Q9oFojJYkkUMnHIykKxCjQ_IeFAGXew";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const API_BASE="https://zenvyra-ai-production.up.railway.app";
+const API_BASE=window.location.origin;
 const USER_PROFILE_KEY="zenvyra_user_profile",LOGGED_IN_KEY="zenvyra_logged_in",WELCOME_SEEN_KEY="zenvyra_welcome_seen",CHAT_SESSIONS_KEY="zenvyra_chat_sessions";
 const THEME_KEY="zenvyra_theme",ACCENT_KEY="zenvyra_accent",PICTURE_KEY="zenvyra_profile_picture",DEFAULT_ACCENT="#78dfbc";
 /* Clean default avatar (used when no profile picture is saved) */
